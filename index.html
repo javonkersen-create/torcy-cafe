@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torcy Cafe - Tempat Nongkrong Feminin yang Instagrammable</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #ff9ebb;
+            --light-pink: #ffcfe1;
+            --dark-pink: #ff7ba9;
+            --turquoise: #40e0d0;
+            --light-turquoise: #a0f0e8;
+            --white: #ffffff;
+            --cream: #fff5f9;
+            --light-gray: #f8f8f8;
+            --text-dark: #555555;
+            --shadow: rgba(255, 158, 187, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .logo-text {
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--pink), var(--turquoise));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.8rem;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 158, 187, 0.3);
+        }
+
+        .logo-icon img {
+            width: 70px;
+            border-radius: 30px;
+        }
+
+        .logo-text {
+            color: var(--pink);
+        }
+
+        .logo-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            background: linear-gradient(to right, var(--pink), var(--turquoise));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            color: var(--turquoise);
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--pink), var(--turquoise));
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--pink);
+        }
+
+        .nav-links a:hover:after, .nav-links a.active:after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.8)), 
+                        url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: var(--text-dark);
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h2 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--pink);
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, var(--pink), var(--turquoise));
+            color: var(--white);
+            box-shadow: 0 5px 15px rgba(255, 158, 187, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 158, 187, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--pink);
+            border: 2px solid var(--pink);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--pink);
+            color: var(--white);
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--white);
+            position: relative;
+            border-radius: 30px;
+            margin: 0 20px;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 3.5rem;
+            color: var(--pink);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--pink), var(--turquoise));
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2.5rem;
+            color: var(--pink);
+            margin-bottom: 25px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background-color: var(--light-gray);
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--shadow);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--pink), var(--turquoise));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .feature-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: var(--pink);
+        }
+
+        /* Menu Section */
+        .menu {
+            background-color: var(--cream);
+            position: relative;
+        }
+
+        .menu .section-title h2 {
+            color: var(--turquoise);
+        }
+
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background-color: var(--white);
+            color: var(--text-dark);
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 50px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background: linear-gradient(to right, var(--pink), var(--turquoise));
+            color: var(--white);
+            box-shadow: 0 5px 15px rgba(255, 158, 187, 0.3);
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background-color: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 158, 187, 0.1);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px var(--shadow);
+        }
+
+        .menu-item-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .menu-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .menu-item:hover .menu-item-image img {
+            transform: scale(1.1);
+        }
+
+        .menu-item-content {
+            padding: 25px;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .menu-item-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--pink);
+            margin-bottom: 5px;
+        }
+
+        .menu-item-price {
+            color: var(--turquoise);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-left: 15px;
+            white-space: nowrap;
+        }
+
+        .menu-item-desc {
+            color: var(--text-dark);
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .menu-item-tag {
+            display: inline-block;
+            background-color: var(--light-pink);
+            color: var(--dark-pink);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Instagram Section */
+        .instagram {
+            background: linear-gradient(135deg, var(--pink), var(--turquoise));
+            color: var(--white);
+            position: relative;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .instagram-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .instagram h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .instagram p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .instagram-btn {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--pink);
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .instagram-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background-color: var(--white);
+            padding: 80px 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 250px;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--white);
+            color: var(--text-dark);
+            padding: 80px 0 30px;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-section h3 {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--pink);
+        }
+
+        .footer-section p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info i {
+            color: var(--turquoise);
+            margin-top: 5px;
+            font-size: 1.2rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-icons a {
+            width: 45px;
+            height: 45px;
+            background-color: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--pink);
+            font-size: 1.3rem;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: linear-gradient(135deg, var(--pink), var(--turquoise));
+            color: var(--white);
+            transform: translateY(-5px);
+        }
+
+        .opening-hours {
+            background-color: var(--light-gray);
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .opening-hours p {
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .opening-hours p span {
+            color: var(--turquoise);
+            font-weight: 600;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 158, 187, 0.2);
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 3rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+                gap: 50px;
+            }
+            
+            .menu-items {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .section-title h2 {
+                font-size: 2.8rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-categories {
+                gap: 10px;
+            }
+            
+            .category-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <img src="logo.jpg" alt="">
+                </div>
+                <div class="logo-text">
+                    <h1>Torcy Cafe</h1>
+                    <p>Tempat Nongkrong Feminin</p>
+                </div>
+            </a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h2>Selamat Datang di Torcy Cafe</h2>
+            <p>Tempat nongkrong feminin yang Instagrammable dengan suasana cozy dan menu-menu cantik yang bikin hati senang. Nikmati momen spesialmu dengan sajian istimewa kami.</p>
+            <div class="hero-btns">
+                <a href="#menu" class="btn btn-primary">Lihat Menu</a>
+                <a href="#gallery" class="btn btn-secondary">Lihat Gallery</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tentang Torcy Cafe</h2>
+                <p>Tempat favorit para wanita untuk berkumpul, bercerita, dan menikmati sajian cantik yang menggugah selera.</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Interior Torcy Cafe">
+                </div>
+                
+                <div class="about-text">
+                    <h3>Surga Kecil untuk Para Wanita</h3>
+                    <p>Torcy Cafe hadir sebagai tempat nongkrong yang khusus dirancang untuk kenyamanan dan selera wanita. Dengan dekorasi feminin, warna-warna pastel, dan sudut foto yang Instagrammable, kami menciptakan pengalaman berbeda bagi setiap pengunjung.</p>
+                    <p>Setiap menu kami dibuat dengan penuh cinta dan perhatian terhadap detail. Dari minuman dengan topping yang cantik hingga makanan dengan presentasi yang memukau, semuanya dirancang untuk memberikan kebahagiaan visual dan rasa.</p>
+                    
+                    <div class="features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Instagrammable</h4>
+                                <p>Setiap sudut cafe siap untuk feed Instagrammu</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Menu Cantik</h4>
+                                <p>Makanan dan minuman dengan presentasi menarik</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Dekorasi Feminin</h4>
+                                <p>Tema pink dan toska yang menenangkan</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-wifi"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Cozy Corner</h4>
+                                <p>Tempat nyaman untuk bekerja atau bersantai</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Menu Andalan</h2>
+                <p>Nikmati berbagai pilihan makanan dan minuman cantik dengan rasa yang tak kalah istimewa.</p>
+            </div>
+            
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="all">Semua</button>
+                <button class="category-btn" data-category="drinks">Minuman</button>
+                <button class="category-btn" data-category="food">Makanan</button>
+                <button class="category-btn" data-category="dessert">Dessert</button>
+                <button class="category-btn" data-category="snack">Snack</button>
+            </div>
+            
+            <div class="menu-items">
+                <!-- Minuman -->
+                <div class="menu-item" data-category="drinks">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pink Latte">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div>
+                                <div class="menu-item-name">Pink Cloud Latte</div>
+                            </div>
+                            <div class="menu-item-price">Rp 35K</div>
+                        </div>
+                        <div class="menu-item-desc">
+                            Latte dengan rasa strawberry dan vanilla, dihiasi dengan whipped cream dan taburan pink sugar.
+                        </div>
+                        <div class="menu-item-tag">Best Seller</div>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="drinks">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1561047029-3000c68339ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Matcha Latte">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div>
+                                <div class="menu-item-name">Torcy Matcha Latte</div>
+                            </div>
+                            <div class="menu-item-price">Rp 32K</div>
+                        </div>
+                        <div class="menu-item-desc">
+                            Matcha asli Jepang dengan susu oat, disajikan dengan latte art dan edible flower.
+                        </div>
+                        <div class="menu-item-tag">Vegan Option</div>
+                    </div>
+                </div>
+                
+                <!-- Makanan -->
+                <div class="menu-item" data-category="food">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Rainbow Toast">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div>
+                                <div class="menu-item-name">Rainbow Avocado Toast</div>
+                            </div>
+                            <div class="menu-item-price">Rp 45K</div>
+                        </div>
+                        <div class="menu-item-desc">
+                            Roti sourdough dengan alpukat, taburan biji chia, dan topping sayuran berwarna-warni.
+                        </div>
+                        <div class="menu-item-tag">Healthy</div>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="food">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pink Pasta">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div>
+                                <div class="menu-item-name">Pink Creamy Pasta</div>
+                            </div>
+                            <div class="menu-item-price">Rp 55K</div>
+                        </div>
+                        <div class="menu-item-desc">
+                            Pasta dengan saus krim merah muda dari beetroot, jamur, dan smoked chicken.
+                        </div>
+                        <div class="menu-item-tag">New</div>
+                    </div>
+                </div>
+                
+                <!-- Dessert -->
+                <div class="menu-item" data-category="dessert">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1559620192-032c64bc86af?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Unicorn Cake">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div>
+                                <div class="menu-item-name">Unicorn Cake Slice</div>
+                            </div>
+                            <div class="menu-item-price">Rp 42K</div>
+                        </div>
+                        <div class="menu-item-desc">
+                            Kue lapis warna-warni dengan buttercream rainbow, taburan glitter dan tanduk unicorn.
+                        </div>
+                        <div class="menu-item-tag">Instagrammable</div>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="dessert">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Macarons">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div>
+                                <div class="menu-item-name">Pastel Macarons Box</div>
+                            </div>
+                            <div class="menu-item-price">Rp 65K</div>
+                        </div>
+                        <div class="menu-item-desc">
+                            6 macarons dengan varian rasa strawberry, matcha, lavender, salted caramel, vanilla, dan blueberry.
+                        </div>
+                        <div class="menu-item-tag">Best Seller</div>
+                    </div>
+                </div>
+                
+                <!-- Snack -->
+                <div class="menu-item" data-category="snack">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1590080874088-eec64895b423?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Churros">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div>
+                                <div class="menu-item-name">Pink Churros</div>
+                            </div>
+                            <div class="menu-item-price">Rp 38K</div>
+                        </div>
+                        <div class="menu-item-desc">
+                            Churros berwarna pink dengan taburan gula bubuk, disajikan dengan coklat dan strawberry sauce.
+                        </div>
+                        <div class="menu-item-tag">New</div>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="snack">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Rainbow Fries">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div>
+                                <div class="menu-item-name">Rainbow Fries</div>
+                            </div>
+                            <div class="menu-item-price">Rp 28K</div>
+                        </div>
+                        <div class="menu-item-desc">
+                            Kentang goreng dengan warna-warni alami dari ubi, beetroot, dan bayam, dengan 3 pilihan saus.
+                        </div>
+                        <div class="menu-item-tag">Vegan</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Section -->
+    <section id="instagram" class="instagram">
+        <div class="container instagram-content">
+            <h2>Share Momentmu di Torcy Cafe</h2>
+            <p>Jangan lupa tag kami di Instagram dan gunakan hashtag #TorcyCafe untuk kesempatan ditampilkan di feed kami!</p>
+            <a href="https://instagram.com" target="_blank" class="instagram-btn">
+                <i class="fab fa-instagram"></i> Follow @torcy.cafe
+            </a>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Gallery Torcy Cafe</h2>
+                <p>Lihat suasana dan menu-menu cantik yang sudah dinikmati oleh pelanggan kami.</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cafe Interior">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cafe Corner">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Pink Drink">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1559620192-032c64bc86af?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Unicorn Cake">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Macarons">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Avocado Toast">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Torcy Cafe</h3>
+                    <p>Tempat nongkrong feminin dengan konsep yang cozy dan Instagrammable. Setiap sudut dirancang untuk kenyamanan dan kebahagiaan para wanita.</p>
+                    
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <p><strong>Lokasi:</strong></p>
+                            <p>Jl. Feminin No. 123<br>Jakarta Selatan</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <p><strong>Telepon:</strong></p>
+                            <p>(021) 1234-5678</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Jam Buka</h3>
+                    <div class="opening-hours">
+                        <p>Senin - Jumat <span>10:00 - 22:00</span></p>
+                        <p>Sabtu <span>09:00 - 23:00</span></p>
+                        <p>Minggu <span>09:00 - 22:00</span></p>
+                        <p style="margin-top: 20px; font-style: italic; color: var(--pink);">*Weekend lebih ramai, datang lebih awal ya!</p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Acara Spesial</h3>
+                    <p>Torcy Cafe juga menerima booking untuk acara spesial seperti bridal shower, baby shower, ulang tahun, atau gathering bersama teman-teman.</p>
+                    <p>Kami menyediakan paket khusus dengan dekorasi yang bisa disesuaikan dengan tema acara Anda.</p>
+                    <a href="mailto:event@torcycafe.com" style="color: var(--turquoise); text-decoration: none; font-weight: 500;">event@torcycafe.com</a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Torcy Cafe. All rights reserved. | Tempat nongkrong feminin yang cozy dan Instagrammable</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling untuk navigasi
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('nav a, .btn');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        
+                        // Update active nav link
+                        if (this.classList.contains('nav-links')) {
+                            document.querySelectorAll('nav a').forEach(item => item.classList.remove('active'));
+                            this.classList.add('active');
+                        }
+                        
+                        // Scroll ke section yang dituju
+                        const targetId = this.getAttribute('href');
+                        const targetSection = document.querySelector(targetId);
+                        
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Menu category filtering
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const menuItems = document.querySelectorAll('.menu-item');
+            
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    
+                    // Show/hide menu items based on category
+                    menuItems.forEach(item => {
+                        if (category === 'all' || item.getAttribute('data-category') === category) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Highlight nav link berdasarkan posisi scroll
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('section[id]');
+                const navLinks = document.querySelectorAll('nav a');
+                
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (pageYOffset >= sectionTop - 150) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
